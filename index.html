@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Lyn ❤️</title>
+<style>
+body{margin:0;font-family:Arial;background:linear-gradient(135deg,#ff758c,#ff7eb3);color:white;text-align:center;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.box{padding:25px;z-index:2;max-width:500px}
+h1{font-size:48px;margin:10px}
+p{font-size:20px;line-height:1.7;min-height:120px;white-space:pre-line}
+button{background:white;color:#ff4d7a;border:none;padding:15px 32px;border-radius:30px;font-size:18px;font-weight:bold}
+#surprise{display:none}
+#sign{font-size:18px;font-style:italic;opacity:0;transition:2s;margin-top:20px}
+.heart{position:absolute;bottom:-20px;font-size:24px;animation:float 6s linear infinite}
+@keyframes float{to{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+<body>
+<div class="box">
+  <div id="start">
+    <h1>Hey Lyn ❤️</h1>
+    <p>I made something small for you...</p>
+    <button onclick="show()">Tap For Your Surprise 🎁</button>
+  </div>
+  <div id="surprise">
+    <h1>Lyn ✨</h1>
+    <p id="text"></p>
+    <div id="sign">From Alex from Miritini ❤️</div>
+  </div>
+</div>
+<script>
+let msg = "You said you love thoughtful surprises,\nso I thought of you and made this.\n\nNot everyone gets a website with their name.\nBut you are not everyone ❤️";
+let i = 0;
+function type(){
+  if(i < msg.length){
+    document.getElementById('text').innerHTML += msg.charAt(i);
+    i++;
+    setTimeout(type, 55);
+  } else {
+    document.getElementById('sign').style.opacity = 1;
+  }
+}
+function show(){
+  document.getElementById('start').style.display='none';
+  document.getElementById('surprise').style.display='block';
+  type();
+  setInterval(()=>{
+    let h=document.createElement('div');
+    h.className='heart'; h.innerHTML='❤️';
+    h.style.left=Math.random()*100+'vw';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+  },400);
+}
+</script>
+</body>
+</html>
